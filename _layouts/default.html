@@ -57,10 +57,20 @@
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 <body>
+    {% assign minimal_home = false %}
+    {% if page.url == "/" and site.writing_enabled == false %}
+        {% assign minimal_home = true %}
+    {% endif %}
     <div class="site-container">
         <header class="site-header">
-            <div class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+            <div class="site-title">{% if minimal_home %}{{ site.title }}{% else %}<a href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}</div>
             <nav class="site-nav" aria-label="Primary navigation">
+                {% if minimal_home %}
+                <span>about</span>
+                <span>research</span>
+                <span>vibes</span>
+                <span>radio</span>
+                {% else %}
                 <a href="{{ '/about' | relative_url }}">about</a>
                 <a href="{{ '/research' | relative_url }}">research</a>
                 <a href="{{ '/vibes' | relative_url }}">vibes</a>
@@ -76,6 +86,7 @@
                   <line class="ray" x1="4.93" y1="19.07" x2="6.7" y2="17.3"/>
                   <line class="ray" x1="17.3" y1="6.7" x2="19.07" y2="4.93"/>
                 </svg>
+                {% endif %}
             </nav>
         </header>
 
@@ -84,6 +95,7 @@
         </main>
     </div>
 
+    {% unless minimal_home %}
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -666,6 +678,7 @@
             initMarginnotes();
         });
     </script>
+    {% endunless %}
     <script data-goatcounter="https://amenti4k.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
